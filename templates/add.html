@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Card wrapper -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Add New Conference</h3>
+                </div>
+
+                <div class="card-body">
+                    <!-- Flash messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <!-- Form Start -->
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Conference Title</label>
+                            <input type="text" name="title" id="title" class="form-control" required
+                                   placeholder="Enter conference title"
+                                   value="{{ title|default('') }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="date" class="form-label">Date</label>
+                            <input type="date" class="form-control" name="date" id="date" required
+                                   value="{{ date|default('') }}">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_time" class="form-label">Start Time</label>
+                                <input type="time" name="start_time" id="start_time" class="form-control" required
+                                       value="{{ start_time|default('') }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_time" class="form-label">End Time</label>
+                                <input type="time" name="end_time" id="end_time" class="form-control" required
+                                       value="{{ end_time|default('') }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea name="description" id="description" class="form-control" rows="4"
+                                      placeholder="Enter brief description">{{ description|default('') }}</textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Save Conference</button>
+                        </div>
+                    </form>
+                    <!-- Form End -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Optional: Add some page-specific CSS -->
+<style>
+    .card-header {
+        border-bottom: 2px solid #0d6efd;
+    }
+    .btn-success:hover {
+        background-color: #198754;
+    }
+</style>
+{% endblock %}

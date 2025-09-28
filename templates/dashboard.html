@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="p-4 mb-4 bg-gradient rounded-4 shadow-lg text-center" style="background: linear-gradient(135deg, #6a11cb, #2575fc); color: rgb(20, 114, 215);">
+    <h2 class="fw-bold">Welcome, {{ user }}</h2>
+    <p class="lead mt-2">You are logged in as HR. Use the options below to manage conferences efficiently.</p>
+</div>
+
+<!-- Dashboard Cards -->
+<div class="row g-4">
+
+    <!-- Add Conference Card -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center" style="background: #28a745; color: white;">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Add Conference</h5>
+                <p class="card-text">Schedule a new conference quickly and easily.</p>
+                <a href="/add" class="btn btn-light mt-auto">Add Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Conferences Card -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center" style="background: #17a2b8; color: white;">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">View Conferences</h5>
+                <p class="card-text">See all upcoming conferences and their details.</p>
+                <a href="/view" class="btn btn-light mt-auto">View Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Card -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0 text-center" style="background: #ffc107; color: white;">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title">Calendar</h5>
+                <p class="card-text">Check all conferences in a calendar view for easy planning.</p>
+                <a href="/calendar" class="btn btn-light mt-auto">View Calendar</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<h2>Edit Conference</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" name="title" id="title" value="{{ conf.title }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="date" class="form-label">Date</label>
+        <input type="date" class="form-control" name="date" id="date" value="{{ conf.date.strftime('%Y-%m-%d') }}" required>
+
+
+    </div>
+
+    <div class="mb-3">
+        <label for="time" class="form-label">Time</label>
+        <input type="time" name="start" id="start_time" value="{{ conf.start_time.strftime('%H:%M') }}" required> to
+        <input type="time" name="end" id="end_time" value="{{ conf.end_time.strftime('%H:%M') }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" name="description" id="description" rows="4" required>{{ conf.description }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update Conference</button>
+    <a href="{{ url_for('view_conferences') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
